@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 
 import '@/style/globals.css';
+import { Geist } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+
 
 // import { fontName } from '@/app/fonts';
 
@@ -15,9 +20,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='ko'>
+    <html lang='ko' className={cn("font-sans", geist.variable)}>
       {/* <body className={fontName.className}> */}
-      <body>{children}</body>
+      <body className='bg-app-bg'>{children}</body>
     </html>
   );
 }
