@@ -1,12 +1,35 @@
+import ClientListArea from '@/features/clients/components/ClientList/ClientListArea';
 import { createClient } from '@/lib/supabase/server';
 
-export default async function ClientsPage() {
+const PAGE_SIZE = 10;
+
+interface Props {
+  searchParams: Promise<{
+    page?: string;
+  }>;
+}
+
+export default async function ClientsPage({ searchParams }: Props) {
+  const { page } = await searchParams;
+
+  const parsedPage = Number(page ?? 1);
+  const currentPage =
+    Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+
+  const from = (currentPage - 1) * PAGE_SIZE;
+  const to = from + PAGE_SIZE - 1;
+
   const supabase = await createClient();
 
-  const { data: clients, error } = await supabase
+  const {
+    data: clients,
+    count,
+    error,
+  } = await supabase
     .from('clients')
-    .select('*')
-    .order('created_at', { ascending: false });
+    .select('*', { count: 'exact' })
+    .order('created_at', { ascending: false })
+    .range(from, to);
 
   if (error) {
     console.error('의뢰인 조회 오류:', error.message);
@@ -19,38 +42,13 @@ export default async function ClientsPage() {
     );
   }
 
-  console.log(clients);
+  const totalPages = Math.ceil((count ?? 0) / PAGE_SIZE);
 
   return (
-    <div className='p-6'>
-      <h1 className='text-xl font-bold mb-4'>의뢰인 목록</h1>
-
-      {clients.length === 0 ? (
-        <p>등록된 의뢰인이 없습니다.</p>
-      ) : (
-        <div className='space-y-3'>
-          {clients.map((client) => (
-            <div
-              key={client.id}
-              className='border border-app-border rounded-lg p-4'
-            >
-              <h2 className='font-semibold'>{client.name}</h2>
-
-              <p className='text-sm text-gray-500'>
-                연락처: {client.phone || '-'}
-              </p>
-
-              <p className='text-sm text-gray-500'>
-                이메일: {client.email || '-'}
-              </p>
-
-              <p className='text-sm text-gray-500'>
-                메모: {client.memo || '-'}
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
+    <ClientListArea
+      initClients={clients}
+      totalPages={totalPages}
+      currentPage={currentPage}
+    />
   );
 }
