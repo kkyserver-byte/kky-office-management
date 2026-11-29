@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import PortalContainer from '@/components/common/Modal/PortalContainer';
+import { PortalContainer } from '@/components/common';
 import { Toaster } from '@/components/ui/toast';
 
 import '@/style/globals.css';

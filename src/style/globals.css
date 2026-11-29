@@ -283,4 +283,20 @@
   button {
     @apply cursor-pointer;
   }
+
+  table {
+    @apply w-full table-fixed;
+    thead {
+      @apply bg-brand-900 text-white;
+    }
+    th {
+      @apply font-normal py-1;
+    }
+    tr {
+      @apply border-b border-b-brand-900;
+    }
+    td {
+      @apply text-center py-1;
+    }
+  }
 }
