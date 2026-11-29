@@ -292,11 +292,17 @@
     th {
       @apply font-normal py-1;
     }
-    tr {
-      @apply border-b border-b-brand-900;
+    tbody {
+      tr {
+        @apply border-b border-b-brand-900 hover:bg-brand-100;
+      }
     }
     td {
       @apply text-center py-1;
     }
+  }
+
+  textarea {
+    @apply resize-none w-full border border-input rounded-sm py-1 px-2.5 min-h-25 focus:outline-none;
   }
 }

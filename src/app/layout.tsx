@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import QueryProvider from '@/app/_provider/QueryProvider';
 import { PortalContainer } from '@/components/common';
 import { Toaster } from '@/components/ui/toast';
 
@@ -20,9 +21,11 @@ export default function RootLayout({
   return (
     <html lang='ko'>
       <body className='bg-app-bg'>
-        {children}
-        <PortalContainer />
-        <Toaster />
+        <QueryProvider>
+          {children}
+          <PortalContainer />
+          <Toaster />
+        </QueryProvider>
       </body>
     </html>
   );
