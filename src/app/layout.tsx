@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
 
+import PortalContainer from '@/components/common/Modal/PortalContainer';
+import { Toaster } from '@/components/ui/toast';
+
 import '@/style/globals.css';
-import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
 
 // import { fontName } from '@/app/fonts';
 
@@ -20,9 +18,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='ko' className={cn("font-sans", geist.variable)}>
-      {/* <body className={fontName.className}> */}
-      <body className='bg-app-bg'>{children}</body>
+    <html lang='ko'>
+      <body className='bg-app-bg'>
+        {children}
+        <PortalContainer />
+        <Toaster />
+      </body>
     </html>
   );
 }
