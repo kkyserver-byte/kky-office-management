@@ -16,9 +16,10 @@ import { useModalStore } from '@/stores/modalStore';
 
 interface Props {
   client: ClientType;
+  onDeleteSuccess?: () => void;
 }
 
-export default function ClientActions({ client }: Props) {
+export default function ClientActions({ client, onDeleteSuccess }: Props) {
   const searchParams = useSearchParams();
 
   const currentPage = Number(searchParams.get('page') ?? 1);
@@ -72,9 +73,7 @@ export default function ClientActions({ client }: Props) {
   // 삭제 실행
   const handleDelete = async () => {
     try {
-      const totalCount = await deleteClient(client.id);
-
-      const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+      await deleteClient(client.id);
 
       await queryClient.invalidateQueries({
         queryKey: ['clients'],
@@ -82,21 +81,13 @@ export default function ClientActions({ client }: Props) {
 
       closeAlertModal(false);
 
-      // 현재 페이지가 더 이상 존재하지 않는다면 마지막 페이지로 이동
-      if (totalPages > 0 && currentPage > totalPages) {
-        const params = new URLSearchParams(searchParams.toString());
-        params.set('page', String(totalPages));
-
-        router.push(`?${params.toString()}`);
-      } else {
-        router.refresh();
-      }
+      onDeleteSuccess?.();
     } catch (error) {
       console.error('의뢰인 삭제 실패:', error);
 
       openAlertModal({
         title: '삭제 실패',
-        desc: '의뢰인 정보를 삭제하지 못했습니다.\n잠시 후 다시 시도해 주세요.',
+        desc: '의뢰인 삭제 중 오류가 발생했습니다.',
         onAction: () => closeAlertModal(false),
       });
     }

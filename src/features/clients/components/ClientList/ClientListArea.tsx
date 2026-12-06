@@ -8,7 +8,7 @@ import { Pagination } from '@/components/common';
 import Container from '@/components/layout/Container';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { getClients } from '@/features/clients/api/get-client';
-import ClientActions from '@/features/clients/components/ClientList/ClientActions';
+import ClientActions from '@/features/clients/components/ClientActions';
 import CreateClientButton from '@/features/clients/components/ClientList/CreateClientButton';
 import { ClientType } from '@/features/clients/types/client.types';
 import { handleCopy } from '@/lib/utils/copy';

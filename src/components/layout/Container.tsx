@@ -9,7 +9,7 @@ export default function Container({
 }) {
   return (
     <div className='p-8'>
-      <h1 className='text-2xl font-bold mb-10'>{title}</h1>
+      <h2 className='text-2xl font-bold mb-10'>{title}</h2>
       {children}
     </div>
   );

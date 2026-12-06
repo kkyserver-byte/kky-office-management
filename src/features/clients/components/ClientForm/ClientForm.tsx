@@ -80,7 +80,7 @@ export default function ClientForm({ onSubmit, initialValues }: Props) {
           size={'lg'}
           disabled={!isValid || isSubmitting || !isDirty}
         >
-          등록
+          {initialValues ? '수정' : '등록'}
         </Button>
         <Button
           type='button'
