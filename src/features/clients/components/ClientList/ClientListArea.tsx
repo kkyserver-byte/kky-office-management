@@ -8,6 +8,7 @@ import { Pagination } from '@/components/common';
 import Container from '@/components/layout/Container';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { getClients } from '@/features/clients/api/get-client';
+import ClientActions from '@/features/clients/components/ClientList/ClientActions';
 import CreateClientButton from '@/features/clients/components/ClientList/CreateClientButton';
 import { ClientType } from '@/features/clients/types/client.types';
 import { handleCopy } from '@/lib/utils/copy';
@@ -57,6 +58,13 @@ export default function ClientListArea({ initData, currentPage }: Props) {
       {clients.length > 0 ? (
         <>
           <table>
+            <colgroup>
+              <col width={150} />
+              <col width={200} />
+              <col width={'auto'} />
+              <col width={150} />
+              <col width={100} />
+            </colgroup>
             <thead>
               <tr>
                 <th>이름</th>
@@ -103,7 +111,9 @@ export default function ClientListArea({ initData, currentPage }: Props) {
                       상세보기
                     </Link>
                   </td>
-                  <td></td>
+                  <td>
+                    <ClientActions client={client} />
+                  </td>
                 </tr>
               ))}
             </tbody>

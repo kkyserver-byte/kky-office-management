@@ -13,11 +13,11 @@ import {
 import { useModalStore } from '@/stores/modalStore';
 
 interface Props {
-  onSubmit: (formData: Partial<ClientFormValues>) => Promise<void> | void;
-  initValues?: ClientFormValues;
+  onSubmit: (formData: ClientFormValues) => Promise<void> | void;
+  initialValues?: Partial<ClientFormValues>;
 }
 
-export default function ClientForm({ onSubmit, initValues }: Props) {
+export default function ClientForm({ onSubmit, initialValues }: Props) {
   const closeModal = useModalStore((state) => state.closeModal);
   const {
     control,
@@ -28,10 +28,11 @@ export default function ClientForm({ onSubmit, initValues }: Props) {
     resolver: zodResolver(clientSchema),
     mode: 'onChange',
     defaultValues: {
-      name: initValues ? initValues.name : '',
-      phone: initValues ? initValues.phone : '',
-      email: initValues ? initValues.email : '',
-      memo: initValues ? initValues.memo : '',
+      name: '',
+      phone: '',
+      email: '',
+      memo: '',
+      ...initialValues,
     },
   });
 

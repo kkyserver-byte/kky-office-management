@@ -20,7 +20,7 @@ export default function AlertModalContainer() {
 
   return (
     <AlertDialog open={isOpen} onOpenChange={closeAlertModal}>
-      <AlertDialogContent className='bg-surface'>
+      <AlertDialogContent className='bg-white'>
         <AlertDialogHeader className='place-items-center! gap-5 text-center'>
           <AlertDialogTitle className='text-lg'>{title}</AlertDialogTitle>
           {desc && (
@@ -29,7 +29,7 @@ export default function AlertModalContainer() {
             </AlertDialogDescription>
           )}
         </AlertDialogHeader>
-        <AlertDialogFooter className='bg-surface border-0'>
+        <AlertDialogFooter className='bg-white border-0'>
           <AlertDialogCancel className='flex-1' onClick={onCancel}>
             취소
           </AlertDialogCancel>
