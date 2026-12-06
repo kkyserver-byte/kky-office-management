@@ -24,16 +24,16 @@ export default function AlertModalContainer() {
         <AlertDialogHeader className='place-items-center! gap-5 text-center'>
           <AlertDialogTitle className='text-lg'>{title}</AlertDialogTitle>
           {desc && (
-            <AlertDialogDescription className='text-center! text-sm whitespace-pre-line'>
+            <AlertDialogDescription className='text-center! text-base whitespace-pre-line'>
               {desc}
             </AlertDialogDescription>
           )}
         </AlertDialogHeader>
         <AlertDialogFooter className='bg-white border-0'>
-          <AlertDialogCancel className='flex-1' onClick={onCancel}>
+          <AlertDialogCancel className='flex-1' size={'lg'} onClick={onCancel}>
             취소
           </AlertDialogCancel>
-          <AlertDialogAction className='flex-1' onClick={onAction}>
+          <AlertDialogAction className='flex-1' size={'lg'} onClick={onAction}>
             확인
           </AlertDialogAction>
         </AlertDialogFooter>
