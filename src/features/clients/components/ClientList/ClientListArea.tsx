@@ -10,33 +10,28 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { getClients } from '@/features/clients/api/get-client';
 import CreateClientButton from '@/features/clients/components/ClientList/CreateClientButton';
 import { ClientType } from '@/features/clients/types/client.types';
+import { handleCopy } from '@/lib/utils/copy';
 import { formatPhoneNumber } from '@/lib/utils/phone';
 
 interface Props {
-  initClients: ClientType[];
-  totalPages: number;
+  initData: {
+    clients: ClientType[];
+    count: number;
+  };
   currentPage: number;
 }
 
 const PAGE_SIZE = 10;
 
-export default function ClientListArea({
-  initClients,
-  totalPages,
-  currentPage,
-}: Props) {
-  const {
-    data: clients,
-    isError,
-    isFetching,
-  } = useQuery({
+export default function ClientListArea({ initData, currentPage }: Props) {
+  const { data, isError, isFetching } = useQuery({
     queryKey: ['clients', currentPage],
     queryFn: () =>
       getClients({
         page: currentPage,
         pageSize: PAGE_SIZE,
       }),
-    initialData: initClients,
+    initialData: initData,
     staleTime: 30 * 1000,
     placeholderData: keepPreviousData,
   });
@@ -48,6 +43,12 @@ export default function ClientListArea({
       </Container>
     );
   }
+
+  // React Query 데이터에서 목록과 전체 개수 추출
+  const { clients, count } = data;
+
+  // 전체 데이터 개수에 따라 페이지 수 계산
+  const totalPages = Math.ceil(count / PAGE_SIZE);
 
   return (
     <Container title='의뢰인 목록'>
@@ -61,7 +62,8 @@ export default function ClientListArea({
                 <th>이름</th>
                 <th>휴대폰</th>
                 <th>이메일</th>
-                <th>-</th>
+                <th></th>
+                <th></th>
               </tr>
             </thead>
 
@@ -69,17 +71,26 @@ export default function ClientListArea({
               {clients.map((client) => (
                 <tr key={client.id}>
                   <td>{client.name}</td>
-
                   <td>
-                    <Button variant='ghost'>
-                      {formatPhoneNumber(client.phone ?? '')}
-                    </Button>
+                    {client.phone && (
+                      <Button
+                        variant='ghost'
+                        onClick={() => handleCopy(client.phone || '')}
+                      >
+                        {formatPhoneNumber(client.phone ?? '')}
+                      </Button>
+                    )}
                   </td>
-
                   <td>
-                    <Button variant='ghost'>{client.email}</Button>
+                    {client.email && (
+                      <Button
+                        variant='ghost'
+                        onClick={() => handleCopy(client.email || '')}
+                      >
+                        {client.email}
+                      </Button>
+                    )}
                   </td>
-
                   <td>
                     <Link
                       href={`/clients/${client.id}`}
@@ -92,6 +103,7 @@ export default function ClientListArea({
                       상세보기
                     </Link>
                   </td>
+                  <td></td>
                 </tr>
               ))}
             </tbody>
@@ -104,9 +116,9 @@ export default function ClientListArea({
       )}
 
       {isFetching && (
-        <div className='fixed top-0 left-0 w-full h-full bg-white/50 flex items-center justify-center'>
+        <p className='text-sm text-muted-foreground'>
           데이터를 불러오는 중입니다.
-        </div>
+        </p>
       )}
     </Container>
   );

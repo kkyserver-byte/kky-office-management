@@ -42,12 +42,12 @@ export default async function ClientsPage({ searchParams }: Props) {
     );
   }
 
-  const totalPages = Math.ceil((count ?? 0) / PAGE_SIZE);
-
   return (
     <ClientListArea
-      initClients={clients}
-      totalPages={totalPages}
+      initData={{
+        clients,
+        count: count ?? 0,
+      }}
       currentPage={currentPage}
     />
   );

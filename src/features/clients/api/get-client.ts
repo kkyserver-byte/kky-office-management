@@ -1,4 +1,3 @@
-import { ClientType } from '@/features/clients/types/client.types';
 import { createClient as createSupabaseClient } from '@/lib/supabase/client';
 
 interface Params {
@@ -12,9 +11,9 @@ export async function getClients({ page, pageSize }: Params) {
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
 
-  const { data, error } = await supabase
+  const { data, count, error } = await supabase
     .from('clients')
-    .select('*')
+    .select('*', { count: 'exact' })
     .order('created_at', { ascending: false })
     .range(from, to);
 
@@ -22,5 +21,8 @@ export async function getClients({ page, pageSize }: Params) {
     throw error;
   }
 
-  return data as ClientType[];
+  return {
+    clients: data,
+    count: count ?? 0,
+  };
 }
